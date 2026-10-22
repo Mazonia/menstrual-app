@@ -1,6 +1,6 @@
 # AuraCare: Smart Menstrual & Reproductive Health Tracker
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Flutter 3.0+](https://img.shields.io/badge/Flutter-3.0%2B-blue.svg)](https://flutter.dev/)
 [![Code of Conduct](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
 
