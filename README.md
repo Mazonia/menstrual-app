@@ -1,6 +1,6 @@
 # AuraCare
 
-A Flutter app for tracking the menstrual cycle. It predicts the next period, ovulation and the fertile window, shows the cycle on a calendar, logs symptoms and mood, and sends reminders. Accounts and cycle records are kept in Firebase so they follow the user across devices.
+A Flutter app for tracking the menstrual cycle. It predicts the next period, ovulation and the fertile window, shows the cycle on a calendar and sends reminders. Accounts and cycle records are kept in Firebase so they follow the user across devices.
 
 ## In short
 
