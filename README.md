@@ -1,39 +1,52 @@
-# AuraCare: Smart Menstrual & Reproductive Health Tracker
+# AuraCare
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-[![Flutter 3.0+](https://img.shields.io/badge/Flutter-3.0%2B-blue.svg)](https://flutter.dev/)
-[![Code of Conduct](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
+A Flutter app for tracking the menstrual cycle. It predicts the next period, ovulation and the fertile window, shows the cycle on a calendar, logs symptoms and mood, and sends reminders. Accounts and cycle records are kept in Firebase so they follow the user across devices.
 
-**AuraCare Menstrual App** is a privacy-first Flutter mobile application and web portal designed for cycle phase tracking, ovulation prediction, symptom logging, and reproductive wellness insights.
+## In short
 
----
+- Who it is for: anyone who wants a simple cycle tracker; also a worked example of Flutter with Firebase Auth and Firestore.
+- Platforms: Android, iOS and web from one Flutter code base. `index.html` is a separate browser-only demo that needs no account.
+- Where data goes: sign-in uses Firebase Authentication, and each user's periods and settings are stored in Firestore under their own account. The rules in `firestore.rules` let a signed-in user read and write only their own records.
+- Not medical advice: predictions are estimates from past cycles.
 
-## ✨ Features
+## Run it
 
-- 🌸 **Cycle Phase Visualizer**: Interactive wheel displaying Menstrual, Follicular, Ovulatory, and Luteal phases.
-- 📝 **Daily Symptom & Mood Logger**: Track cramps, energy levels, mood changes, and flow intensity.
-- 🔒 **Privacy-First Storage**: Local data encryption ensuring health privacy.
-- 📱 **Multi-Platform Flutter Core**: Built for Android, iOS, and Web.
-- 🌐 **Interactive Web Portal**: Standalone browser tracker [`index.html`](index.html).
+Requirements: Flutter with Dart 3.7 or newer, and a Firebase project with Authentication (email and password) and Firestore enabled.
 
----
+1. Connect the app to your Firebase project. This regenerates `lib/firebase_options.dart`.
 
-## 🚀 Quick Start
+   ```bash
+   dart pub global activate flutterfire_cli
+   flutterfire configure
+   ```
 
-### 1. Launch Web Tracker
-Open [`index.html`](index.html) in any modern browser.
+2. Publish the security rules.
 
-### 2. Run Flutter App
-```bash
-flutter pub get
-flutter run
+   ```bash
+   firebase deploy --only firestore:rules
+   ```
+
+3. Install packages and run.
+
+   ```bash
+   flutter pub get
+   flutter run
+   ```
+
+To try only the interface, open `index.html` in a browser.
+
+## Project layout
+
+```
+lib/main.dart          App start, Firebase set-up, notifications
+lib/screens/           Sign-in, registration, home calendar, account settings
+lib/services/          Authentication and period records (Firestore)
+lib/providers/         App state
+lib/utils/             Date maths and notification scheduling
+firestore.rules        Who can read and write what
+index.html             Browser-only demo
 ```
 
----
+## Licence
 
-## 🛡️ Governance & Security
-
-- **[Code of Conduct](CODE_OF_CONDUCT.md)**
-- **[Contributing Guide](CONTRIBUTING.md)**
-- **[Security Policy](SECURITY.md)**
-- **[License](LICENSE)**
+GNU General Public License v3.0. See [LICENSE](LICENSE).

@@ -1,10 +1,9 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Allow the test_connection collection to be read/written by anyone
-    // This is just for testing purposes
+    // Connection checks used by the debug screens: signed-in users only, never anonymous.
     match /test_connection/{documentId} {
-      allow read, write: if true;
+      allow read, write: if request.auth != null;
     }
     
     // Allow users to read and write only their own data
